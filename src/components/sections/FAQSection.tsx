@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 const questions = [
   {
@@ -70,9 +70,9 @@ function FAQSection() {
                 <h3>
                   <button className="faq-trigger" type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setActive(isOpen ? null : index)}>
                     <span>{question}</span>
-                    <motion.span className="faq-chevron" animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.18 }}>
-                      <ChevronDown size={17} aria-hidden="true" />
-                    </motion.span>
+                    <span className="faq-icon" aria-hidden="true">
+                      {isOpen ? <Minus size={18} strokeWidth={3} /> : <Plus size={18} strokeWidth={3} />}
+                    </span>
                   </button>
                 </h3>
                 <AnimatePresence initial={false}>
