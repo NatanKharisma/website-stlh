@@ -1,26 +1,26 @@
-import { X } from 'lucide-react'
-import { motion } from 'motion/react'
-import { useRef, useState, type FormEvent } from 'react'
-import ModalShell from './ModalShell'
+import { X } from "lucide-react";
+import { motion } from "motion/react";
+import { useRef, useState, type FormEvent } from "react";
+import ModalShell from "./ModalShell";
 
 type TrialDialogProps = {
-  open: boolean
-  onClose: () => void
-}
+  open: boolean;
+  onClose: () => void;
+};
 
 function TrialDialog({ open, onClose }: TrialDialogProps) {
-  const form = useRef<HTMLFormElement>(null)
-  const [message, setMessage] = useState('')
+  const form = useRef<HTMLFormElement>(null);
+  const [message, setMessage] = useState("");
 
   function submitTrial(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const currentForm = form.current
-    if (!currentForm) return
+    event.preventDefault();
+    const currentForm = form.current;
+    if (!currentForm) return;
     if (!currentForm.checkValidity()) {
-      currentForm.reportValidity()
-      return
+      currentForm.reportValidity();
+      return;
     }
-    setMessage('Formulir belum terkirim karena pendaftaran belum tersambung.')
+    setMessage("Formulir belum terkirim karena pendaftaran belum tersambung.");
   }
 
   return (
@@ -55,7 +55,7 @@ function TrialDialog({ open, onClose }: TrialDialogProps) {
         </motion.button>
       </form>
     </ModalShell>
-  )
+  );
 }
 
-export default TrialDialog
+export default TrialDialog;
