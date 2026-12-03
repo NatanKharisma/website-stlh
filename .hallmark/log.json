@@ -1,0 +1,42 @@
+[
+ {
+  "shape": "playful classroom journey",
+  "theme": "custom",
+  "axes": [
+   "light",
+   "rounded-sans",
+   "warm"
+  ],
+  "hero": "banner with two-tone title and organic classroom photo",
+  "nav": "compact center-link",
+  "footer": "three information columns",
+  "imagery": "five Commons photographs",
+  "photos": [
+   "hero",
+   "why-1",
+   "why-2",
+   "why-3",
+   "why-4",
+   "safety-1",
+   "safety-2",
+   "gallery-1",
+   "gallery-2",
+   "gallery-3",
+   "online-class"
+  ],
+  "entry": "custom landing page",
+  "fingerprint": "fluentkidz-custom-playful-wave-photo",
+  "sections": 12,
+  "signature": "wave-framed learning moment",
+  "waived": [
+   "38iii",
+   "23",
+   "44c",
+   "79",
+   "3"
+  ],
+  "prompt": "FluentKidz screenshot-led Indonesian kids English landing page",
+  "date": "2026-11-27",
+  "mode": "build"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "scanned": "2026-12-02",
+  "findings": {
+    "fonts": "Chubbo display and Figtree body from Fontshare (src/tokens.css, index.html)",
+    "palette": "Smart Tree coral, green, blue, paper, and cream tokens (src/tokens.css)",
+    "motion": "GSAP, @gsap/react, Motion, and Lenis (src/App.tsx, src/main.tsx)",
+    "spacing": "CSS custom properties for spacing, gutters, and section gaps (src/tokens.css, src/base.css)",
+    "framework": "React 19, TypeScript, Vite 8, and Tailwind CSS 4 (package.json)"
+  },
+  "preserve": [
+    "Smart Tree Learning House brand palette and typography",
+    "Existing React sections and interaction behavior"
+  ],
+  "introduce": []
+}
