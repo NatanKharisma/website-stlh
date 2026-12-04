@@ -51,6 +51,8 @@ function App() {
       reveal('.highlight-item', '.highlights')
       reveal('.advantage-card', '.advantages')
       reveal('.program-card', '.programs')
+      reveal('.why-card', '.why-section')
+      reveal('.stat-card', '.advantages')
 
       gsap.to('.hero-decoration', {
         yPercent: 10,

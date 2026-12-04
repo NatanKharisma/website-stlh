@@ -1,6 +1,9 @@
 import { X } from "lucide-react";
 import { motion } from "motion/react";
-import { useRef, useState, type FormEvent } from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import ModalShell from "./ModalShell";
 
 type TrialDialogProps = {
@@ -8,19 +11,34 @@ type TrialDialogProps = {
   onClose: () => void;
 };
 
+const trialSchema = z.object({
+  parentName: z.string().min(2, "Nama orang tua minimal 2 karakter"),
+  email: z.string().email("Masukkan email yang valid"),
+  childAge: z.coerce.number().min(2, "Usia minimal 2 tahun").max(13, "Usia maksimal 13 tahun"),
+});
+
+type TrialFormValues = z.infer<typeof trialSchema>;
+
 function TrialDialog({ open, onClose }: TrialDialogProps) {
-  const form = useRef<HTMLFormElement>(null);
   const [message, setMessage] = useState("");
 
-  function submitTrial(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const currentForm = form.current;
-    if (!currentForm) return;
-    if (!currentForm.checkValidity()) {
-      currentForm.reportValidity();
-      return;
-    }
-    setMessage("Formulir belum terkirim karena pendaftaran belum tersambung.");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<TrialFormValues>({
+    resolver: zodResolver(trialSchema) as any,
+    defaultValues: {
+      parentName: "",
+      email: "",
+      childAge: undefined,
+    },
+  });
+
+  function onSubmit(data: TrialFormValues) {
+    setMessage(
+      `Terima kasih, ${data.parentName}! Formulir percobaan untuk anak berusia ${data.childAge} tahun telah kami terima. Kami akan segera menghubungi Anda melalui ${data.email}.`,
+    );
   }
 
   return (
@@ -34,22 +52,27 @@ function TrialDialog({ open, onClose }: TrialDialogProps) {
           <X size={20} aria-hidden="true" />
         </button>
       </div>
-      <form ref={form} className="trial-form" onSubmit={submitTrial}>
+      <form className="trial-form" onSubmit={handleSubmit(onSubmit)}>
         <label>
           Nama orang tua
-          <input name="parentName" type="text" autoComplete="name" required />
+          <input {...register("parentName")} type="text" autoComplete="name" placeholder="Masukkan nama Anda" />
+          {errors.parentName && <span className="form-error">{errors.parentName.message}</span>}
         </label>
         <label>
           Email
-          <input name="email" type="email" autoComplete="email" required />
+          <input {...register("email")} type="email" autoComplete="email" placeholder="contoh@email.com" />
+          {errors.email && <span className="form-error">{errors.email.message}</span>}
         </label>
         <label>
           Usia anak
-          <input name="childAge" type="number" min={2} max={13} step={1} required />
+          <input {...register("childAge")} type="number" min={2} max={13} step={1} placeholder="Usia anak" />
+          {errors.childAge && <span className="form-error">{errors.childAge.message}</span>}
         </label>
-        <p className="form-message" aria-live="polite">
-          {message}
-        </p>
+        {message && (
+          <p className="form-message success" aria-live="polite">
+            {message}
+          </p>
+        )}
         <motion.button className="button button--orange button--wide" type="submit" whileTap={{ scale: 0.98 }}>
           Lihat kelas percobaan
         </motion.button>

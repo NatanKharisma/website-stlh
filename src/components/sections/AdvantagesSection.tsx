@@ -1,12 +1,12 @@
-import { Brain, GraduationCap, Heart, Rocket, Trophy } from 'lucide-react'
+import { Brain, GraduationCap, Heart, Rocket, Trophy } from "lucide-react";
 
 const advantages = [
-  { icon: Brain, tone: 'blue', title: 'Fokus untuk Anak', text: 'Materi dirancang khusus untuk usia dini.' },
-  { icon: Rocket, tone: 'green', title: 'Aktivitas Menyenangkan', text: 'Belajar sambil bermain dengan metode interaktif.' },
-  { icon: GraduationCap, tone: 'orange', title: 'Mengembangkan Potensi', text: 'Menumbuhkan kemampuan kognitif dan sosial.' },
-  { icon: Heart, tone: 'coral', title: 'Pembelajaran Berbasis Cinta', text: 'Membangun karakter positif sejak dini.' },
-  { icon: Trophy, tone: 'lime', title: 'Hasil Terukur', text: 'Perkembangan anak terpantau dengan jelas.' },
-]
+  { icon: Brain, tone: "blue", title: "Fokus untuk Anak", text: "Materi dirancang khusus untuk usia dini." },
+  { icon: Rocket, tone: "green", title: "Aktivitas Menyenangkan", text: "Belajar sambil bermain dengan metode interaktif." },
+  { icon: GraduationCap, tone: "orange", title: "Mengembangkan Potensi", text: "Menumbuhkan kemampuan kognitif dan sosial." },
+  { icon: Heart, tone: "coral", title: "Pembelajaran Berbasis Cinta", text: "Membangun karakter positif sejak dini." },
+  { icon: Trophy, tone: "lime", title: "Hasil Terukur", text: "Perkembangan anak terpantau dengan jelas." },
+];
 
 function AdvantagesSection() {
   return (
@@ -14,7 +14,7 @@ function AdvantagesSection() {
       <div className="container">
         <div className="section-heading section-heading--center advantages-heading">
           <h2 id="advantages-title">
-            <span className="adv-title-blue">Keunggulan</span> <span className="adv-title-green">yang terasa di</span>{' '}
+            <span className="adv-title-blue">Keunggulan</span> <span className="adv-title-green">yang terasa di</span>{" "}
             <span className="adv-title-coral">kelas</span>
           </h2>
           <span className="adv-underline" aria-hidden="true" />
@@ -38,7 +38,7 @@ function AdvantagesSection() {
         </svg>
       </div>
     </section>
-  )
+  );
 }
 
-export default AdvantagesSection
+export default AdvantagesSection;

@@ -11,9 +11,10 @@ function Hero({ onTrial }: HeroProps) {
       <div className="hero-inner container">
         <div className="hero-copy">
           <h1 id="hero-title">
-            Les Semua Bahasa
-            <span className="hero-title-orange">Anak</span>
-            <span>Usia 2-13 Tahun</span>
+            <span className="hero-title-blue">Bahasa</span>
+            <span className="hero-title-green">Mandarin,</span>
+            <span className="hero-title-coral">Drawing</span>
+            <span className="hero-title-blue">& Sempoa</span>
           </h1>
           <p className="hero-lede">Kelas bahasa untuk anak, dengan aktivitas yang mengajak mereka berani mencoba.</p>
           <div className="hero-actions">
@@ -40,8 +41,8 @@ function Hero({ onTrial }: HeroProps) {
           >
             <img src={`${import.meta.env.BASE_URL}images/Content%201.png`} alt="Tangan anak menggambar di tablet dengan stylus" fetchPriority="high" />
             {/* <figcaption className="hero-photo-caption" data-keep>
-              Momen belajar anak
-            </figcaption> */}
+                Momen belajar anak
+              </figcaption> */}
           </figure>
           <div className="hero-sticker" aria-label="Belajar bahasa">
             <span className="sticker-star" aria-hidden="true">
